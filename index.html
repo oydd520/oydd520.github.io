@@ -1,104 +1,247 @@
----
-layout: default
-home-title: H2O Theme For Jekyll
-description: 或许是最漂亮的Jekyll主题
----
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>域名闲置 · 有意联系</title>
+  <meta name="description" content="该域名目前闲置，有意者请通过邮箱联系。" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-{% include header.html %}
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      color: #e2e8f0;
+    }
 
-<div
-    class="g-banner home-banner {{ site.theme-color | prepend: 'banner-theme-' }}"
-    data-theme="{{ site.theme-color }}"
-    style="{% if page.header-img %}background: url({{ page.header-img | relative_url }}) no-repeat center center; background-size: cover;{% endif %}"
->
-    <h2>{{ page.home-title }}</h2>
-    <h3>{{ page.description }}</h3>
-</div>
+    .card {
+      width: 100%;
+      max-width: 640px;
+      padding: 48px 36px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 24px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+    }
 
-<main class="g-container home-content">
-    <div class="article-list">
-        {% for post in paginator.posts %}
-            <article class="article-item">
-                {% if post.cover %}
-                <div class="post-cover">
-                    <a class="post-link" href="{{ post.url | relative_url }}" title="{{ post.title }}"></a>
-                    <img src="{{ post.cover | relative_url }}" href="{{ post.url | relative_url }}" alt="">
-                </div>
-                {% endif %}
-                <section class="post-preview">
-                    <a class="post-link" href="{{ post.url | relative_url }}" title="{{ post.title }}"></a>
-                    <h2 class="post-title">{{ post.title }}</h2>
-                    {% if post.subtitle %}
-                    <h3 class="post-subtitle">{{ post.subtitle }}</h3>
-                    {% endif %}
-                    {% if post.subtitle.size==0 or post.subtitle==nil %}
-                    <p class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 126}}</p>
-                    {% endif %}
-                </section>
-                <footer class="post-meta">
-                    <div class="post-tags">
-                        {% if post.tags.size > 0 %}
-                            {% for tag in post.tags  %}
-                            <a href={{ "tags.html#" | append: tag | relative_url }} class="post-tag">{{ tag }}</a>
-                            {% endfor %}
-                        {% endif %}
-                    </div>
-                    <time class="post-date" datetime="{{ post.date | date:"%y-%m-%d" }}">{{ post.date | date_to_string }}</time>
-                </footer>
-            </article>
-        {% endfor %}
+    .badge {
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 999px;
+    }
 
-        {% if paginator.total_pages > 1 %}
-            {% include pageNav.html %}
-        {% endif %}
+    h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
 
+    h1 span {
+      color: #60a5fa;
+    }
+
+    p {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #94a3b8;
+    }
+
+    .email-box {
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+    }
+
+    .email-label {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .email {
+      font-size: clamp(18px, 4vw, 24px);
+      font-weight: 600;
+      color: #f8fafc;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .email:hover {
+      color: #60a5fa;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      color: #0f172a;
+      background: #60a5fa;
+    }
+
+    .btn-primary:hover {
+      background: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      color: #e2e8f0;
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .footer {
+      margin-top: 34px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px;
+      font-size: 14px;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 22px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">域名闲置 · 欢迎咨询</div>
+
+    <h1>该域名目前<span>闲置</span></h1>
+
+    <p>
+      此域名暂未使用，现开放转让或合作。<br />
+      如有意向，请通过下方邮箱联系，我会尽快回复。
+    </p>
+
+    <div class="email-box">
+      <div class="email-label">联系邮箱</div>
+      <a class="email" href="mailto:m5m5@qq.com">m5m5@qq.com</a>
     </div>
 
-    <aside class="g-sidebar-wrapper">
-        <div class="g-sidebar">
-            <section class="author-card">
-                <div class="avatar">
-                    <img src="{{ site.avatar | relative_url }}" alt="">
-                </div>
-                <div class="author-name" rel="author">{{ site.author }}</div>
-                <div class="bio">
-                    <p>{{ site.bio }}</p>
-                </div>
-                {% if site.sns.size > 0 %}
-                <ul id="sns-links" class="sns-links">
-                    {% for s in site.sns %}
-                    <li>
-                        <a href="{{ s[1] }}" target="_blank">
-                            <i class="iconfont icon-{{ s[0] }}"></i>
-                        </a>
-                    </li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-            </section>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:m5m5@qq.com?subject=域名咨询&body=你好，我对该域名有意向，请告知详情。">
+        发送邮件
+      </a>
+      <button class="btn btn-secondary" type="button" onclick="copyEmail()">
+        复制邮箱
+      </button>
+    </div>
 
-            {% if site.recommend-tags and site.tags.size>0 %}
-            <section class="tags-card">
-                {% for tag in site.tags %}
-                    {% if forloop.index > site.recommend-condition-size %}
-                        {% break %}
-                    {% endif %}
-                    <a href="{{ "tags.html#" | append: tag[0] | relative_url }}" class="tag">{{ tag[0]}}</a>
-                {% endfor %}
-            </section>
-            {% endif %}
-        </div>
+    <div class="footer">
+      感谢关注 · 非诚勿扰
+    </div>
+  </main>
 
-        {% if site.search %}
-        <div class="search-card">
-            <input id="search_input" type="text" placeholder="Search..." autocomplete="off">
-            <i class="iconfont icon-search"></i>
-            <div class="search_result"></div>
-        </div>
-        {% endif %}
+  <div class="toast" id="toast">邮箱已复制：m5m5@qq.com</div>
 
-    </aside>
+  <script>
+    function copyEmail() {
+      const email = "m5m5@qq.com";
+      const toast = document.getElementById("toast");
 
-</main>
+      const showToast = () => {
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      };
 
-{% include footer.html %}
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(showToast).catch(() => {
+          fallbackCopy(email);
+          showToast();
+        });
+      } else {
+        fallbackCopy(email);
+        showToast();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
